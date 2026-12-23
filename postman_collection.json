@@ -1,0 +1,289 @@
+{
+  "info": {
+    "name": "Media Portal API (PostgreSQL + MongoDB)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "commentId",
+      "value": ""
+    },
+    {
+      "key": "replyId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Articles",
+      "item": [
+        {
+          "name": "Create Article",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/articles",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Введение в Spring Boot\",\n  \"content\": \"Текст статьи про разработку на Java.\",\n  \"author\": \"Иван Петров\",\n  \"publicationDate\": \"2026-12-10T12:00:00\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get All Articles",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/articles"
+          }
+        },
+        {
+          "name": "Get Article By ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/articles/1"
+          }
+        },
+        {
+          "name": "Update Article",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/articles/1",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Spring Boot 3 на практике\",\n  \"content\": \"Обновленный текст статьи.\",\n  \"author\": \"Иван Петров\",\n  \"publicationDate\": \"2026-12-10T14:00:00\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Article",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/articles/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Videos",
+      "item": [
+        {
+          "name": "Create Video",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/videos",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Docker Compose за 10 минут\",\n  \"url\": \"https://task-mp.ru/videos/docker\",\n  \"durationSeconds\": 600\n}"
+            }
+          }
+        },
+        {
+          "name": "Get All Videos",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/videos"
+          }
+        },
+        {
+          "name": "Get Video By ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/videos/1"
+          }
+        },
+        {
+          "name": "Update Video",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/videos/1",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Docker Compose: полный разбор\",\n  \"url\": \"https://task-mp.ru/videos/docker-full\",\n  \"durationSeconds\": 900\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Video",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/videos/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Podcasts",
+      "item": [
+        {
+          "name": "Create Podcast with Episodes",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/podcasts",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Java Подкаст\",\n  \"episodes\": [\n    {\n      \"episodeNumber\": 1,\n      \"title\": \"Пилотный выпуск\",\n      \"audioUrl\": \"https://task-mp.ru/audio/ep1.mp3\",\n      \"durationSeconds\": 1800\n    }\n  ]\n}"
+            }
+          }
+        },
+        {
+          "name": "Add Episode to Podcast",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/podcasts/1/episodes",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"episodeNumber\": 2,\n  \"title\": \"Про Hibernate и JPA\",\n  \"audioUrl\": \"https://task-mp.ru/audio/ep2.mp3\",\n  \"durationSeconds\": 2400\n}"
+            }
+          }
+        },
+        {
+          "name": "Get All Podcasts",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/podcasts"
+          }
+        },
+        {
+          "name": "Get Podcast By ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/podcasts/1"
+          }
+        },
+        {
+          "name": "Update Podcast",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/podcasts/1",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Java Подкаст (обновлённый)\",\n  \"episodes\": [\n    {\n      \"episodeNumber\": 1,\n      \"title\": \"Пилотный выпуск (обновлённый)\",\n      \"audioUrl\": \"https://task-mp.ru/audio/ep1-v2.mp3\",\n      \"durationSeconds\": 1900\n    }\n  ]\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Podcast",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/podcasts/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Comments (MongoDB)",
+      "item": [
+        {
+          "name": "Create Comment (with flexible metadata)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/comments",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"contentType\": \"ARTICLE\",\n  \"contentId\": 1,\n  \"author\": \"Анна Смирнова\",\n  \"text\": \"Отличная статья, всё понятно расписано!\",\n  \"metadata\": {\n    \"device\": \"mobile\",\n    \"rating\": 5,\n    \"tags\": [\"helpful\", \"spring\"]\n  }\n}"
+            }
+          }
+        },
+        {
+          "name": "Add Reply to Comment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/comments/{{commentId}}/replies",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"author\": \"Иван Петров\",\n  \"text\": \"Спасибо за отзыв!\",\n  \"metadata\": {\n    \"isAuthor\": true,\n    \"mood\": \"happy\"\n  }\n}"
+            }
+          }
+        },
+        {
+          "name": "Add Nested Reply (to another reply)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/comments/{{commentId}}/replies",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"parentReplyId\": \"{{replyId}}\",\n  \"author\": \"Анна Смирнова\",\n  \"text\": \"Буду ждать продолжение про MongoDB!\",\n  \"metadata\": {\n    \"edited\": false\n  }\n}"
+            }
+          }
+        },
+        {
+          "name": "Get Comment Tree for Content",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/comments?contentType=ARTICLE&contentId=1"
+          }
+        },
+        {
+          "name": "Delete Comment",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/comments/{{commentId}}"
+          }
+        }
+      ]
+    }
+  ]
+}
